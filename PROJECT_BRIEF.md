@@ -1,6 +1,6 @@
 # Robert Parker portfolio rebuild
 
-Build a personal engineering portfolio for applied AI, automation, solutions engineering and forward deployed engineering. Show what Robert built, his contribution, design decisions and verified outcomes. Physics can appear as background and in selected technical writing. Focus the site on current engineering work.
+Build a personal engineering portfolio for applied AI, automation, solutions engineering and forward deployed engineering. Lead with Robert’s strongest current evidence: published papers, active AI research and recognition at work. Show what he investigated or built, his contribution, and the results he can substantiate. Give the portfolio a fresh scientific and editorial design. Use the original site as a source for technical features and selected content.
 
 ## Verified baseline
 
@@ -12,17 +12,20 @@ Build a personal engineering portfolio for applied AI, automation, solutions eng
 
 ## Site structure
 
-- **Home** introduces Robert and highlights verified engineering work with direct links.
+- **Home** introduces Robert and features a published paper, an active AI project and a work award where details are cleared. Link each item to its full entry.
 - **Projects** presents shipped work with problem, contribution, implementation, outcome and available evidence.
-- **Lab** hosts prototypes and planned investigations with explicit status and scope.
-- **Engineering Journal** carries technical write-ups, diagrams, equations and selected reviewed Obsidian notes.
-- **Experience** summarises confirmed roles and responsibilities. Add a CV only after Robert approves the exact file.
+- **Lab** leads with active AI research. Give each project a research question, current stage, Robert’s role and available evidence. Label prototypes and planned investigations clearly.
+- **Engineering Journal** has a dedicated Publications section with verified citations and publisher or DOI links. Also carries technical write-ups, diagrams, equations and selected reviewed Obsidian notes.
+- **Experience** summarises confirmed roles, responsibilities and approved work awards. For each award, confirm the official name, issuer, year and what Robert was recognised for. Add a CV only after Robert approves the exact file.
 - **About** covers relevant background and confirmed public contact links.
 
 ## Content inventory
 
 | Topic | Working status | Treatment |
 | --- | --- | --- |
+| Published papers | Published, per Robert | Confirm titles, author lists, venues, years and public links before adding entries |
+| Work awards | Received, per Robert | Confirm award details and clear employer-related wording before publication |
+| Active AI research | In progress, per Robert | Confirm which projects are active and what can be shared. Record current stage and evidence for each |
 | LLM document extraction | Reported as deployed | Hold out of the build pending approval of anonymised copy |
 | Cashflow projector | Reported as delivered | Hold out of the build pending approval of anonymised copy |
 | AI image detection | Planned in the original discussion | Lab proposal until Robert confirms progress |
@@ -35,7 +38,7 @@ Keep NTMA data, client details, internal screenshots, code and unapproved metric
 
 ## Implementation sequence
 
-1. **Foundation.** Keep the starter under rebuild/ while the original lives at the repo root. Add Astro content collections and layouts in TypeScript. Build the six static routes, shared navigation, typography and theme tokens. Use Tailwind for shared layout and theme styles. Use React islands only for demos or controls that benefit from hydration.
+1. **Foundation.** Keep the starter under rebuild/ while the original lives at the repo root. Add Astro content collections and layouts in TypeScript. Build the six static routes, shared navigation, typography and theme tokens from a fresh layout. Prioritise the homepage and its linked Publications, Lab and Experience entries. Use Tailwind for shared layout and theme styles. Use React islands only for demos or controls that benefit from hydration.
 2. **Prove migration.** Inventory legacy slugs, Markdown assets and links. Pilot one project and one equation-heavy note. Add MDX, remark-math and rehype-katex with the KaTeX stylesheet. Resolve wiki links against reviewed content with stable slugs, aliases and warnings for unresolved targets. Add backlinks if readers benefit. Preserve original content in Git and consider a clearly linked archive for unmigrated pages. Map known hash URLs in the browser since a server cannot see the fragment. Verify direct URLs, unknown legacy links and asset paths.
 3. **Build the content.** Use editorial layouts, a readable line length, graphite and off-white themes, restrained accents and diagrams that explain the work. Label project status visibly. Add only accessible demos that sharpen the story, with a static explanation or fallback.
 4. **Verify the preview.** Check static build, routes, keyboard navigation, focus, contrast, responsive layouts, reduced motion, equations, links and both themes. Review every claim, screenshot and link for accuracy and publication consent.
