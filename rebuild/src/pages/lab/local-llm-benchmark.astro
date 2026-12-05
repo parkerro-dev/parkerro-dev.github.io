@@ -1,0 +1,34 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro';
+
+const results = [
+  { approach: 'Qwen2.5 3B, one attempt', correct: 4, seconds: '1.77' },
+  { approach: 'GPT-OSS 20B, one attempt', correct: 7, seconds: '2.35' },
+  { approach: 'One Qwen attempt, 20B review, Qwen revision', correct: 5, seconds: '6.41' },
+  { approach: 'Three Qwen attempts, 20B selection', correct: 5, seconds: '8.28' },
+  { approach: 'Three Qwen attempts, 20B selection and review, Qwen revision', correct: 5, seconds: '9.62' },
+];
+---
+
+<SectionLayout title="Local LLM reasoning benchmark" description="Can a larger local model improve a smaller model’s answers by selecting and reviewing them?">
+  <article class="article">
+    <p class="meta">In progress · Model evaluation</p>
+    <h2>How the pilot worked</h2>
+    <p>Each setup ran on the same eight GSM8K maths questions. Answers were scored by matching the final number to the published answer. Runtime is the mean total model time per question, excluding model loading.</p>
+    <table class="results-table">
+      <caption>Eight-question pilot</caption>
+      <thead>
+        <tr><th scope="col">Approach</th><th scope="col">Correct</th><th scope="col">Mean time</th></tr>
+      </thead>
+      <tbody>
+        {results.map(({ approach, correct, seconds }) => (
+          <tr><th scope="row">{approach}</th><td>{correct}/8</td><td>{seconds} s</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <h2>What the results show</h2>
+    <p>GPT-OSS 20B directly answered seven questions correctly. Each setup that used it to select or review the smaller model’s answers scored five. On this sample, the larger model alone was both more accurate and faster than those combined setups.</p>
+    <p>One question changes the result by 12.5 percentage points. The next comparison varies candidate count and revision rounds to see whether either improves results consistently.</p>
+    <p><a href="https://github.com/openai/grade-school-math">GSM8K dataset</a></p>
+  </article>
+</SectionLayout>

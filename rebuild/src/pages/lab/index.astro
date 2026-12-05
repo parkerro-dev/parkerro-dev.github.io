@@ -1,0 +1,11 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { experiments } from '../../data/portfolio';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+---
+
+<SectionLayout title="Lab" description="AI research, experiments and prototypes.">
+  <h2>Experiments</h2>
+  <EntryList entries={experiments} />
+  <a class="text-link" href="/journal/spatial-frequency/">Try the signal field demo</a>
+</SectionLayout>

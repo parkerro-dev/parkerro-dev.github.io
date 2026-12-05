@@ -1,6 +1,6 @@
 # Robert Parker portfolio rebuild
 
-Build a personal engineering portfolio for applied AI, automation, solutions engineering and forward deployed engineering. Lead with Robert’s strongest current evidence: published papers, active AI research and recognition at work. Show what he investigated or built, his contribution, and the results he can substantiate. Give the portfolio a fresh scientific and editorial design. Use the original site as a source for technical features and selected content.
+Build a personal engineering portfolio for applied AI, automation, solutions engineering and forward deployed engineering. Lead with Robert’s strongest current evidence: published papers, active AI research and recognition at work. Show what he investigated or built, his contribution, and the results he can substantiate. Give the portfolio a fresh scientific and editorial design. The current homepage uses “Award-winning data scientist” as a positioning headline and pairs it with general language about deployed AI. Confirm the award wording before release. Use the original site as a source for technical features and selected content.
 
 ## Verified baseline
 
@@ -23,13 +23,13 @@ Build a personal engineering portfolio for applied AI, automation, solutions eng
 
 | Topic | Working status | Treatment |
 | --- | --- | --- |
-| Published papers | Published, per Robert | Confirm titles, author lists, venues, years and public links before adding entries |
+| Published papers | Published, per Robert | Three 2025 journal papers verified against the public thesis bibliography and linked by DOI |
 | Work awards | Received, per Robert | Confirm award details and clear employer-related wording before publication |
-| Active AI research | In progress, per Robert | Confirm which projects are active and what can be shared. Record current stage and evidence for each |
+| Active AI research | In progress, per Robert | Local LLM reasoning benchmark in progress. A separate webcam gaze-control prototype is featured with its current scope |
 | LLM document extraction | Reported as deployed | Hold out of the build pending approval of anonymised copy |
 | Cashflow projector | Reported as delivered | Hold out of the build pending approval of anonymised copy |
 | AI image detection | Planned in the original discussion | Lab proposal until Robert confirms progress |
-| Eye tracking and lip reading | Proposed in the original discussion | Verify each capability separately before describing any prototype |
+| Eye tracking and lip reading | Proposed in the original discussion | Camera-only gaze selection is documented in the local prototype. Lip reading remains planned |
 | Self-hosted infrastructure | Reported as operational | Confirm publishable scope and omit private configuration, addresses and access details |
 | Events Clinic | Reported as built | Verify Robert’s contribution, current version and any public demo before featuring |
 | Original portfolio | Verified live and preserved | Candidate write-up on teaching himself React and building a technical publishing workflow |
@@ -48,4 +48,4 @@ Keep NTMA data, client details, internal screenshots, code and unapproved metric
 
 ## Local preview
 
-Use Node 22.23.5 as pinned in rebuild/.nvmrc. From rebuild/, run npm ci, npm run dev, then npm run build to check static output. The starter is deliberately limited to the Astro foundation. The site sections, content pipeline and migration pilot are the next implementation milestone.
+Use Node 22.23.5 as pinned in rebuild/.nvmrc. From rebuild/, run npm ci, npm run dev, then npm run build to check static output. Run npm run check and npm run build to verify the site. The preview has all six main sections, an MDX note with KaTeX, a local benchmark write-up, and three verified publication entries. Legacy redirects, Obsidian migration and release approval remain separate milestones.

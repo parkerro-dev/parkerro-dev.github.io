@@ -1,0 +1,16 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { journal, publications } from '../../data/portfolio';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+---
+
+<SectionLayout title="Engineering Journal" description="Published research and technical notes on experiments and implementation.">
+  <section aria-labelledby="publications">
+    <h2 id="publications">Publications</h2>
+    <EntryList entries={publications} empty="Publication citations are being added to this preview." />
+  </section>
+  <section class="content-group" aria-labelledby="notes">
+    <h2 id="notes">Technical notes</h2>
+    <EntryList entries={journal} />
+  </section>
+</SectionLayout>

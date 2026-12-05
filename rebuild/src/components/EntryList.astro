@@ -1,0 +1,26 @@
+---
+import type { Entry } from '../data/portfolio';
+
+interface Props {
+  entries: Entry[];
+  empty?: string;
+}
+
+const { entries, empty } = Astro.props;
+---
+
+{entries.length ? (
+  <ul class="entry-list" role="list">
+    {entries.map(({ title, detail, summary, href, linkLabel, authors }) => (
+      <li class="entry">
+        <p class="meta">{detail}</p>
+        <div>
+          <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+          {authors && <p class="entry-authors">{authors}</p>}
+          <p>{summary}</p>
+          {href && linkLabel && <a class="text-link" href={href} aria-label={linkLabel + ' for ' + title}>{linkLabel}</a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+) : empty && <p class="section-note">{empty}</p>}
