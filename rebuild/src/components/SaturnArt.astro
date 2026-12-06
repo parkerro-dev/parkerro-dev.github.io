@@ -1,0 +1,190 @@
+<div class="saturn-art" hidden>
+  <canvas width="680" height="350" aria-hidden="true"></canvas>
+</div>
+
+<script>
+  interface Point {
+    x: number;
+    y: number;
+    depth: number;
+  }
+
+  const art = document.querySelector<HTMLElement>('.saturn-art');
+  const canvas = art?.querySelector('canvas');
+  const context = canvas?.getContext('2d');
+
+  if (art && canvas && context) {
+    const draw = () => renderSaturn(context, canvas);
+    art.hidden = false;
+    draw();
+    new MutationObserver(draw).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  }
+
+  function renderSaturn(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) {
+    const { width, height } = canvas;
+    const style = getComputedStyle(canvas);
+    const ink = style.getPropertyValue('--ink').trim();
+    const paper = style.getPropertyValue('--paper').trim();
+    const accent = style.getPropertyValue('--accent').trim();
+    const radius = 121;
+    const centerX = width * 0.5;
+    const centerY = height * 0.49;
+    const tilt = 0.41;
+    const slant = -0.26;
+    const ringRadii = [1.32, 1.43, 1.55, 1.75, 1.86, 2.01];
+    const ringSteps = 56;
+
+    function project(x: number, y: number, z: number): Point {
+      const liftedY = y * Math.cos(tilt) + z * Math.sin(tilt);
+      return {
+        x: centerX + radius * (x * Math.cos(slant) - liftedY * Math.sin(slant)),
+        y: centerY + radius * (x * Math.sin(slant) + liftedY * Math.cos(slant)),
+        depth: z * Math.cos(tilt) - y * Math.sin(tilt),
+      };
+    }
+
+    function line(from: Point, to: Point) {
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+    }
+
+    function drawRingHalf(front: boolean) {
+      const rings = ringRadii.map(r => Array.from({ length: ringSteps + 1 }, (_, step) => {
+        const angle = (front ? 0 : Math.PI) + Math.PI * step / ringSteps;
+        return project(r * Math.cos(angle), 0, r * Math.sin(angle));
+      }));
+
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = front ? 0.78 : 0.42;
+      ctx.lineWidth = front ? 1.6 : 1.2;
+      ctx.beginPath();
+      for (const ring of rings) {
+        ctx.moveTo(ring[0].x, ring[0].y);
+        for (const point of ring.slice(1)) ctx.lineTo(point.x, point.y);
+      }
+      ctx.stroke();
+
+      ctx.globalAlpha = front ? 0.27 : 0.16;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let step = 0; step <= ringSteps; step += 4) {
+        line(rings[0][step], rings[2][step]);
+        line(rings[3][step], rings[5][step]);
+      }
+      ctx.stroke();
+    }
+
+    function drawGlobe() {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = paper;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      const glow = ctx.createLinearGradient(centerX - radius, centerY - radius, centerX + radius, centerY + radius);
+      glow.addColorStop(0, paper);
+      glow.addColorStop(1, accent);
+      ctx.fillStyle = glow;
+      ctx.globalAlpha = 0.15;
+      ctx.fill();
+
+      const latitudes = 10;
+      const longitudes = 20;
+      const mesh = Array.from({ length: latitudes + 1 }, (_, lat) => {
+        const polar = Math.PI * lat / latitudes;
+        return Array.from({ length: longitudes }, (_, lon) => {
+          const angle = 2 * Math.PI * lon / longitudes;
+          return project(Math.sin(polar) * Math.cos(angle), Math.cos(polar), Math.sin(polar) * Math.sin(angle));
+        });
+      });
+
+      ctx.strokeStyle = ink;
+      ctx.globalAlpha = 0.58;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let lat = 0; lat < latitudes; lat++) {
+        for (let lon = 0; lon < longitudes; lon++) {
+          const next = (lon + 1) % longitudes;
+          const point = mesh[lat][lon];
+          if (point.depth < 0) continue;
+          for (const neighbour of [mesh[lat][next], mesh[lat + 1][lon], mesh[lat + 1][next]]) {
+            if (neighbour.depth >= 0) line(point, neighbour);
+          }
+        }
+      }
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = ink;
+    ctx.globalAlpha = 0.15;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 8]);
+    ctx.beginPath();
+    ctx.moveTo(width * 0.15, centerY);
+    ctx.lineTo(width * 0.85, centerY);
+    ctx.moveTo(centerX, height * 0.075);
+    ctx.lineTo(centerX, height * 0.925);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = 0.64;
+    ctx.beginPath();
+    for (const [x, y, size] of [[72, 98, 6], [147, 263, 4], [514, 62, 5], [614, 236, 7], [470, 307, 3]]) {
+      ctx.moveTo(x - size, y);
+      ctx.lineTo(x + size, y);
+      ctx.moveTo(x, y - size);
+      ctx.lineTo(x, y + size);
+    }
+    ctx.stroke();
+
+    drawRingHalf(false);
+    drawGlobe();
+    drawRingHalf(true);
+    ctx.globalAlpha = 1;
+  }
+</script>
+
+<style>
+  .saturn-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.29;
+  }
+
+  .saturn-art canvas {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    width: clamp(30rem, 70vw, 53rem);
+    height: auto;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+
+  @media (max-width: 52rem) {
+    .saturn-art {
+      opacity: 0.21;
+    }
+
+    .saturn-art canvas {
+      top: 51%;
+      right: -13%;
+      width: min(34rem, 123vw);
+    }
+  }
+</style>

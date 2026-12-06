@@ -35,15 +35,39 @@ export const publications: Entry[] = [
     href: 'https://doi.org/10.3390/su17219612',
   },
 ];
-export const awards: Entry[] = [];
+export const awards: Entry[] = [
+  {
+    title: 'Recognition for document extraction',
+    detail: 'October 2026 · Work award',
+    summary: 'I received a work award for building a bill-of-costs extractor during my first four months as a Junior Data Analyst.',
+  },
+];
+
+export const experience: Entry[] = [
+  {
+    title: 'Data Analyst',
+    detail: 'August 2026 to present',
+    summary: 'I’m developing automation tools aimed at reducing manual work and costs.',
+  },
+  {
+    title: 'Junior Data Analyst',
+    detail: 'January to August 2026',
+    summary: 'Built a document extraction tool in my first four months to capture structured information from bills of costs.',
+  },
+  {
+    title: 'Experimental Officer',
+    detail: 'November 2024 to October 2025',
+    summary: 'Used statistical analysis and predictive modelling in an applied research setting and documented the findings in technical reports.',
+  },
+];
 
 export const experiments: Entry[] = [
   {
     title: 'Local LLM reasoning benchmark',
     detail: 'In progress · Model evaluation',
-    summary: 'Can a larger local model improve a smaller model’s reasoning by selecting and reviewing its answers? An eight-question pilot compared accuracy and runtime as a first step.',
+    summary: 'Two SSD-backed feedback tests showed different results. On the latest MATH-500 sample, GPT-OSS 20B scored 9/12 with self-revision and 7/12 with 80B reviewer feedback.',
     href: '/lab/local-llm-benchmark/',
-    linkLabel: 'Read the pilot results',
+    linkLabel: 'Read the benchmark results',
   },
   {
     title: 'Webcam gaze control',
@@ -57,15 +81,5 @@ export const projects: Entry[] = [
     title: 'Events Clinic v2',
     detail: 'Local rebuild · Web engineering',
     summary: 'A local rebuild of the Events Clinic website in Next.js and TypeScript. It carries forward the existing page paths and adds browser-side enquiry form validation for the preview.',
-  },
-];
-
-export const journal: Entry[] = [
-  {
-    title: 'A small experiment in spatial frequency',
-    detail: 'Interactive note',
-    summary: 'Explore how the spacing of peaks changes when you vary the frequency of a two-dimensional signal.',
-    href: '/journal/spatial-frequency/',
-    linkLabel: 'Read the note',
   },
 ];

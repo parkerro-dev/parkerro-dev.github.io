@@ -1,23 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/robert-parker.jpg';
+import SaturnArt from '../components/SaturnArt.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SignalField from '../components/SignalField.astro';
-import { awards, experiments } from '../data/portfolio';
+import { awards, experiments, projects } from '../data/portfolio';
 
 const featured = [
-  {
-    label: 'Publications',
-    title: 'Predictive modelling from molecular structure',
-    summary: 'First-author paper in Energy & Fuels on predicting material properties from molecular measurements.',
-    href: '/journal/#publications',
-    link: 'View publications',
-  },
-  {
-    label: 'AI Lab',
-    title: experiments[0]?.title ?? 'AI research',
-    summary: experiments[0]?.summary ?? 'Research in progress, prototypes and experimental results.',
-    href: '/lab/',
-    link: 'Visit the lab',
-  },
   {
     label: 'Experience',
     title: awards[0]?.title ?? 'Work recognition',
@@ -25,21 +13,56 @@ const featured = [
     href: '/experience/#awards',
     link: 'View experience',
   },
+  {
+    label: 'AI Lab',
+    title: experiments[0]?.title ?? 'AI research',
+    summary: experiments[0]?.summary ?? 'Research in progress, prototypes and experimental results.',
+    href: '/lab/',
+    link: 'Visit the AI Lab',
+  },
+  {
+    label: 'Scientific Contributions',
+    title: 'Predictive modelling from molecular structure',
+    summary: 'First-author paper in Energy & Fuels on predicting material properties from molecular measurements.',
+    href: '/journal/#publications',
+    link: 'View publications',
+  },
+  {
+    label: 'Projects',
+    title: projects[0].title,
+    summary: projects[0].summary,
+    href: '/projects/',
+    link: 'View projects',
+  },
 ];
 ---
 
 <SiteLayout description="Robert Parker’s portfolio of applied AI, automation, published research and engineering projects.">
   <section class="shell hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <p class="hero-name">Robert Parker</p>
-      <h1 id="home-title">Award-winning data scientist<span class="hero-period" aria-hidden="true">.</span></h1>
-      <p class="hero-description">I build and deploy AI tools for real workflows and run experiments to understand how models behave.</p>
+      <div class="hero-byline">
+        <Image
+          class="hero-portrait"
+          src={portrait}
+          alt=""
+          width={96}
+          widths={[96, 192, 288]}
+          sizes="(max-width: 40rem) 4rem, 5rem"
+          format="webp"
+          loading="eager"
+        />
+        <p class="hero-name">Robert Parker</p>
+      </div>
+      <h1 id="home-title">Data analyst building AI for real workflows<span class="hero-period" aria-hidden="true">.</span></h1>
+    </div>
+    <div class="hero-summary">
+      <p class="hero-description">My work includes deployed AI tools, peer-reviewed research and ongoing experiments with local language models.</p>
       <div class="actions">
-        <a class="button button-primary" href="/lab/">Explore the Lab</a>
+        <a class="button button-primary" href="/lab/">Explore the AI Lab</a>
         <a class="button button-secondary" href="/journal/#publications">Publications</a>
       </div>
     </div>
-    <SignalField />
+    <SaturnArt />
   </section>
   <section class="featured" aria-labelledby="featured-title">
     <div class="shell">
@@ -56,4 +79,15 @@ const featured = [
       </div>
     </div>
   </section>
+  <section class="shell home-about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <p>My background is in physics. I bring that approach to data analysis, from predictive modelling and AI research to building automation for practical workflows.</p>
+  </section>
 </SiteLayout>
+
+<script>
+  const { hash, search } = window.location;
+  if (import.meta.env.PROD && /^#\/(?:projects|project|college|note)(?:[/?]|$)/.test(hash)) {
+    window.location.replace('/legacy/' + search + hash);
+  }
+</script>

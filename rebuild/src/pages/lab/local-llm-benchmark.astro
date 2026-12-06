@@ -1,7 +1,20 @@
 ---
 import SectionLayout from '../../layouts/SectionLayout.astro';
 
-const results = [
+const math500 = [
+  { approach: 'GPT-OSS 20B draft', correct: 8, cutoffs: 4 },
+  { approach: 'GPT-OSS 20B self-revision', correct: 9, cutoffs: 3 },
+  { approach: 'GPT-OSS 20B revision with 80B feedback', correct: 7, cutoffs: 4 },
+];
+
+const gsm8k = [
+  { approach: 'Qwen2.5 3B, one attempt', correct: 8 },
+  { approach: 'SSD-backed GPT-OSS 20B selects one of three Qwen drafts', correct: 9 },
+  { approach: 'Selection plus one feedback and revision round', correct: 10 },
+  { approach: 'Selection plus two feedback and revision rounds', correct: 10 },
+];
+
+const pilot = [
   { approach: 'Qwen2.5 3B, one attempt', correct: 4, seconds: '1.77' },
   { approach: 'GPT-OSS 20B, one attempt', correct: 7, seconds: '2.35' },
   { approach: 'One Qwen attempt, 20B review, Qwen revision', correct: 5, seconds: '6.41' },
@@ -10,25 +23,53 @@ const results = [
 ];
 ---
 
-<SectionLayout title="Local LLM reasoning benchmark" description="Can a larger local model improve a smaller model’s answers by selecting and reviewing them?">
+<SectionLayout title="Local LLM reasoning benchmark" description="Testing whether a larger model streamed from SSD can improve the answers of a smaller local model.">
   <article class="article">
-    <p class="meta">In progress · Model evaluation</p>
-    <h2>How the pilot worked</h2>
-    <p>Each setup ran on the same eight GSM8K maths questions. Answers were scored by matching the final number to the published answer. Runtime is the mean total model time per question, excluding model loading.</p>
+    <p class="meta">Model evaluation · Updated 6 December 2026</p>
+
+    <h2>Latest test on MATH-500</h2>
+    <p>GPT-OSS 20B scored <strong>9/12 by revising its own drafts</strong> and <strong>7/12 with feedback</strong> from a quantized Qwen3-Next 80B reviewer streamed from SSD. Two problems were correct only after self-revision. On one of them, feedback led the solver to change a correct answer to an incorrect one.</p>
     <table class="results-table">
-      <caption>Eight-question pilot</caption>
+      <caption>12 sampled level-5 problems with integer answers</caption>
       <thead>
-        <tr><th scope="col">Approach</th><th scope="col">Correct</th><th scope="col">Mean time</th></tr>
+        <tr><th scope="col">Approach</th><th scope="col">Correct</th><th scope="col">Cutoffs</th></tr>
       </thead>
       <tbody>
-        {results.map(({ approach, correct, seconds }) => (
-          <tr><th scope="row">{approach}</th><td>{correct}/8</td><td>{seconds} s</td></tr>
+        {math500.map(({ approach, correct, cutoffs }) => (
+          <tr><th scope="row">{approach}</th><td>{correct}/12</td><td>{cutoffs}</td></tr>
         ))}
       </tbody>
     </table>
-    <h2>What the results show</h2>
-    <p>GPT-OSS 20B directly answered seven questions correctly. Each setup that used it to select or review the smaller model’s answers scored five. On this sample, the larger model alone was both more accurate and faster than those combined setups.</p>
-    <p>One question changes the result by 12.5 percentage points. The next comparison varies candidate count and revision rounds to see whether either improves results consistently.</p>
-    <p><a href="https://github.com/openai/grade-school-math">GSM8K dataset</a></p>
+    <p>Both revision conditions started from the same saved drafts and used medium reasoning with a 2,048-token cap. Scoring used exact final answers across all 12 questions, including attempts cut short by the token limit.</p>
+    <p>The 80B reviewer streamed a <strong>28.06 GiB checkpoint on a 24 GiB Mac</strong>. It peaked at <strong>11.61 GiB of process memory</strong>, averaged <strong>51.0 seconds per review</strong>, and logged 1.24 TB of system-wide physical disk reads across the 12 reviews. No system swap-outs were recorded during reviewer generation. <a href="https://github.com/openai/prm800k#math-train-test-split">MATH-500 source</a></p>
+
+    <h2>Earlier SSD-backed feedback on GSM8K</h2>
+    <p>On a separate 12-question sample, Qwen2.5 3B improved from <strong>8/12 to 10/12</strong> when SSD-backed GPT-OSS 20B selected a draft and supplied feedback. Selection alone scored 9/12, and the second feedback round left the score at 10/12. The comparison used a one-attempt baseline, so it measures the combined effect of multiple drafts, selection and feedback.</p>
+    <table class="results-table">
+      <caption>12 GSM8K questions</caption>
+      <thead><tr><th scope="col">Approach</th><th scope="col">Correct</th></tr></thead>
+      <tbody>
+        {gsm8k.map(({ approach, correct }) => (
+          <tr><th scope="row">{approach}</th><td>{correct}/12</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p>These are small experiments with different solvers, reviewers and problems. The hardware result shows what SSD streaming made possible on this Mac. The accuracy results show why a self-revision control matters when testing feedback. <a href="https://github.com/openai/grade-school-math">GSM8K source</a></p>
+
+    <details class="benchmark-history">
+      <summary>Original eight-question pilot</summary>
+      <p>All five setups ran on the same eight GSM8K questions. Mean model time per question excludes model loading.</p>
+      <table class="results-table">
+        <caption>Eight-question GSM8K pilot</caption>
+        <thead>
+          <tr><th scope="col">Approach</th><th scope="col">Correct</th><th scope="col">Mean time</th></tr>
+        </thead>
+        <tbody>
+          {pilot.map(({ approach, correct, seconds }) => (
+            <tr><th scope="row">{approach}</th><td>{correct}/8</td><td>{seconds} s</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   </article>
 </SectionLayout>
