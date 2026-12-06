@@ -1,0 +1,12 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { publications } from '../../data/portfolio';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+---
+
+<SectionLayout title="Scientific Contributions" description="Published research by Robert Parker.">
+  <section aria-labelledby="publications">
+    <h2 id="publications">Publications</h2>
+    <EntryList entries={publications} empty="Publication citations are being added to this preview." />
+  </section>
+</SectionLayout>

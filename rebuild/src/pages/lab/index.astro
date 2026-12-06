@@ -1,0 +1,10 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { experiments } from '../../data/portfolio';
+import SectionLayout from '../../layouts/SectionLayout.astro';
+---
+
+<SectionLayout title="AI Lab" description="AI research, experiments and prototypes.">
+  <h2>Experiments</h2>
+  <EntryList entries={experiments} />
+</SectionLayout>

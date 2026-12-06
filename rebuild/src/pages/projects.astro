@@ -1,0 +1,11 @@
+---
+import EntryList from '../components/EntryList.astro';
+import { links, projects } from '../data/portfolio';
+import SectionLayout from '../layouts/SectionLayout.astro';
+---
+
+<SectionLayout title="Projects" description="Selected builds in software engineering and automation.">
+  <h2>Selected projects</h2>
+  <EntryList entries={projects} />
+  <a class="text-link" href={links.github}>Browse GitHub</a>
+</SectionLayout>
