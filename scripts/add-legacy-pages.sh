@@ -12,3 +12,7 @@ git archive "$legacy_commit" Markdown static asset-manifest.json favicon.ico \
   logo192.png logo512.png manifest.json website_image.jpg website_image.png \
   | tar -xf - -C "$output"
 git show "$legacy_commit:index.html" > "$output/legacy/index.html"
+
+# Relative image URLs inside old pages resolve under the archive path.
+cp -R "$output/Markdown" "$output/legacy/"
+cp "$output"/website_image.{jpg,png} "$output/legacy/"
